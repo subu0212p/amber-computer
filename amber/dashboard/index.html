@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Amber Computer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f4f1ec; --panel:#ffffff; --ink:#1c1915; --ink2:#5b554c; --ink3:#8f877b; --line:#e6e0d6;
+  --amber:#e8930c; --amber-soft:#fdf1dc; --green:#1f8a4c; --green-soft:#e3f4ea; --red:#c8372d; --red-soft:#fbe5e2;
+  --blue:#2d6cdf; --blue-soft:#e4ecfb; --violet:#7246c9; --violet-soft:#eee7fb; --dark:#17140f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+.mono{font-family:"JetBrains Mono","DejaVu Sans Mono",ui-monospace,monospace}
+header{height:66px;background:var(--dark);color:#f6efe3;display:flex;align-items:center;padding:0 22px;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;min-width:330px}
+.mark{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd27a,#e8930c 60%,#a85f00);box-shadow:0 0 18px rgba(232,147,12,.55)}
+.brand b{font-size:19px;letter-spacing:.2px}
+.brand span{display:block;font-size:12px;color:#b9ad9a}
+.clock{flex:1;text-align:center}
+.clock .day{font-size:12px;color:#e8b55a;letter-spacing:2px;font-weight:700}
+.clock .when{font-size:21px;font-weight:600}
+.stats{display:flex;gap:10px;align-items:center}
+.stat{background:#2a251e;border-radius:10px;padding:6px 12px;text-align:center;min-width:86px}
+.stat .n{font-size:20px;font-weight:700}
+.stat .l{font-size:10.5px;color:#b9ad9a;text-transform:uppercase;letter-spacing:.8px}
+.stat.good .n{color:#5fd38d}
+.pill{border-radius:999px;padding:7px 14px;font-weight:700;font-size:12.5px;letter-spacing:.8px}
+.pill.running{background:#1d3b2a;color:#6ee59c}
+.pill.running::before{content:"● ";animation:blink 1.4s infinite}
+.pill.crashed{background:var(--red);color:#fff;animation:pulse 1s infinite}
+.pill.finished{background:#1d3b2a;color:#6ee59c}
+.pill.stopped{background:#4a3c22;color:#ffd27a}
+@keyframes blink{50%{opacity:.25}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(200,55,45,.35)}}
+.timeline{height:52px;display:flex;align-items:center;gap:8px;padding:0 22px;background:#ebe6dd;border-bottom:1px solid var(--line)}
+.timeline .lbl{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.2px;margin-right:6px}
+.dchip{flex:1;height:34px;border-radius:8px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:0 10px;position:relative;overflow:hidden}
+.dchip .d{font-size:11px;font-weight:700;color:var(--ink2)}
+.dchip .dt{font-size:10.5px;color:var(--ink3)}
+.dchip.past{background:#f8f5ef}
+.dchip.now{border:2px solid var(--amber);background:var(--amber-soft)}
+.dchip .dots{position:absolute;right:8px;top:9px;display:flex;gap:3px}
+.dchip .dots i{width:7px;height:7px;border-radius:50%;background:#cfc6b8}
+.dchip .dots i.done{background:var(--amber)}
+.dchip .dots i.crash{background:var(--red)}
+main{display:grid;grid-template-columns:380px 1fr 450px;gap:16px;padding:16px 22px;height:calc(100% - 118px)}
+.col{display:flex;flex-direction:column;gap:14px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:0}
+.card h3{margin:0 0 10px;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink3);display:flex;justify-content:space-between;align-items:center}
+.job{font-size:13px;line-height:1.42;color:var(--ink);border-left:3px solid var(--amber);padding-left:12px}
+.job small{display:block;color:var(--ink3);margin-top:6px}
+.auth{display:grid;gap:5px;font-size:12px}
+.auth div{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
+.tag{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap;letter-spacing:.3px}
+.t-auto{background:var(--green-soft);color:var(--green)}
+.t-ask{background:var(--amber-soft);color:#a86200}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.plan li{display:flex;gap:10px;align-items:center;font-size:12.5px;line-height:1.25}
+.plan .num{width:22px;height:22px;border-radius:50%;background:#efe9df;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.plan .s{margin-left:auto;font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;text-transform:uppercase;letter-spacing:.5px}
+.s-done{background:var(--green-soft);color:var(--green)} .s-active{background:var(--blue-soft);color:var(--blue)}
+.s-waiting{background:var(--amber-soft);color:#a86200} .s-pending{background:#f1eee8;color:var(--ink3)}
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);text-align:left;font-weight:600;padding:0 8px 8px}
+td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:middle;font-size:13px}
+td .sub{font-size:11.5px;color:var(--ink3)}
+.sid{font-weight:700}
+.st{font-size:11px;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.st-open{background:#f1eee8;color:var(--ink2)} .st-sub{background:var(--green-soft);color:var(--green)}
+.st-inc{background:var(--amber-soft);color:#a86200} .st-dev{background:var(--violet-soft);color:var(--violet)} .st-app{background:#e9f0e4;color:#4b7a2f}
+.rng{position:relative;height:14px;background:#f3efe8;border-radius:7px;width:210px}
+.rng .bar{position:absolute;top:0;height:14px;border-radius:7px;transition:all .6s}
+.rng .p50{position:absolute;top:-3px;width:3px;height:20px;background:var(--ink);border-radius:2px;transition:left .6s}
+.rngtxt{font-weight:700;font-size:13px;min-width:66px;display:inline-block}
+.lv-high{color:var(--red)} .lv-medium{color:#b46b00} .lv-low{color:var(--green)}
+.conf{font-size:12px;color:var(--ink2)}
+.conf.low{color:#b46b00;font-weight:700}
+.feed{overflow:auto;flex:1;min-height:0;margin:0 -6px}
+.row{display:flex;gap:10px;padding:6px 6px;border-radius:8px;font-size:12.6px;line-height:1.35;align-items:flex-start}
+.row .t{color:var(--ink3);font-size:11px;width:78px;flex:none;padding-top:2px}
+.row .k{font-size:10px;font-weight:700;border-radius:5px;padding:2px 6px;text-transform:uppercase;width:82px;text-align:center;flex:none;letter-spacing:.4px}
+.k-event{background:#f1eee8;color:var(--ink2)} .k-action{background:var(--green-soft);color:var(--green)} .k-propose{background:var(--blue-soft);color:var(--blue)}
+.k-approval{background:var(--amber-soft);color:#a86200} .k-crash{background:var(--red);color:#fff} .k-recovery,.k-reconcile{background:var(--red-soft);color:var(--red)}
+.k-cancel{background:#f1eee8;color:var(--ink2)} .k-tool_error{background:var(--red-soft);color:var(--red)} .k-dedupe{background:var(--violet-soft);color:var(--violet)}
+.k-handoff{background:var(--violet-soft);color:var(--violet)} .k-interpret,.k-register,.k-world,.k-plan,.k-report,.k-lifecycle{background:#eef3f7;color:#3d5a73}
+.row.fresh{animation:fresh 2.4s ease-out}
+@keyframes fresh{0%{background:#fff3cf}100%{background:transparent}}
+.row.crash{background:var(--red-soft)}
+.appr{border:2px solid var(--amber);border-radius:12px;padding:12px;margin-bottom:10px;background:#fffaf0}
+.appr .ttl{font-weight:700;font-size:13.5px;margin-bottom:4px}
+.appr .why{font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.appr .to{font-size:12px;color:var(--ink2)} .appr .to b{color:var(--ink)}
+.appr .src{font-size:11px;color:var(--ink3);margin:6px 0 8px}
+.btns{display:flex;gap:8px}
+button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:8px 16px;cursor:pointer;font-size:13px}
+.ok{background:var(--green);color:#fff} .no{background:#efe9df;color:var(--ink)}
+.empty{color:var(--ink3);font-size:12.5px;padding:4px 0 2px}
+.hand{border-left:3px solid var(--violet);padding:6px 10px;font-size:12.3px;line-height:1.4;margin-bottom:8px;background:#faf8fe;border-radius:0 8px 8px 0}
+.hand b{color:var(--violet)}
+.mail{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.3px;align-items:flex-start}
+.mail:first-child{border-top:0}
+.mail .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:12px;flex:none;font-weight:700}
+.ic-rem{background:var(--blue-soft);color:var(--blue)} .ic-esc{background:var(--red-soft);color:var(--red)} .ic-doc{background:var(--amber-soft);color:#a86200} .ic-rep{background:var(--green-soft);color:var(--green)}
+.mail .sub2{color:var(--ink3);font-size:11px}
+.mail .key{font-size:10.5px;color:var(--ink3)}
+.mail.fresh{animation:fresh 2.4s ease-out}
+.banner{display:none;position:fixed;left:50%;top:128px;transform:translateX(-50%);background:var(--red);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;z-index:9;box-shadow:0 10px 30px rgba(200,55,45,.4)}
+.banner small{display:block;font-weight:500;font-size:12.5px;opacity:.9}
+.outage{display:none;background:var(--red-soft);color:var(--red);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;margin-bottom:8px}
+#risk-card{flex:none}
+#feed-card{flex:1;display:flex;flex-direction:column}
+#needs{flex:none;max-height:56%;overflow:auto}
+#out-card{flex:1;display:flex;flex-direction:column}
+#outbox{overflow:auto;flex:1;min-height:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark"></div><div><b>Amber Computer</b><span id="proj">-</span></div></div>
+  <div class="clock"><div class="day" id="dayn">-</div><div class="when" id="when">-</div></div>
+  <div class="stats">
+    <div class="stat"><div class="n" id="s-sent">0</div><div class="l">emails sent</div></div>
+    <div class="stat good"><div class="n" id="s-dup">0</div><div class="l">duplicates</div></div>
+    <div class="stat"><div class="n" id="s-appr">0</div><div class="l">need you</div></div>
+    <div class="stat"><div class="n" id="s-cost">$0</div><div class="l" id="s-model">model</div></div>
+    <div class="pill running" id="proc">RUNNING</div>
+  </div>
+</header>
+<div class="timeline" id="timeline"><span class="lbl">Days</span></div>
+<div class="banner" id="banner">AGENT PROCESS KILLED MID-ACTION<small>State on disk is intact. Waiting for restart...</small></div>
+<main>
+  <section class="col">
+    <div class="card"><h3>Job (plain English) <span id="planned-by" class="tag t-auto"></span></h3><div class="job" id="job">Waiting for a job...</div></div>
+    <div class="card"><h3>Authority granted by the job</h3><div class="auth" id="auth"></div></div>
+    <div class="card" style="flex:1"><h3>Plan</h3><ul class="plan" id="plan"></ul></div>
+  </section>
+  <section class="col">
+    <div class="card" id="risk-card"><h3>Schedule risk - delay to install activity, P50 to P90 <span class="tag t-auto" id="cites-ok">sources verified</span></h3>
+      <table><thead><tr><th>Submittal</th><th>Status</th><th>Delay range (0-40 d)</th><th></th><th>Conf.</th></tr></thead><tbody id="risk"></tbody></table>
+    </div>
+    <div class="card" id="feed-card"><h3>Step log <span class="mono" style="font-size:10.5px;text-transform:none;letter-spacing:0" id="logcount"></span></h3><div class="feed" id="feed"></div></div>
+  </section>
+  <section class="col">
+    <div class="card" id="needs"><h3>Needs you</h3><div class="outage" id="outage"></div><div id="approvals"></div><div id="handoffs"></div></div>
+    <div class="card" id="out-card"><h3>Outbox <span class="mono" style="font-size:10.5px;text-transform:none;letter-spacing:0">idempotency key per send</span></h3><div id="outbox"></div></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let lastSeq=0, seenMail=new Set(), firstLoad=true;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDate=iso=>{if(!iso)return'-';const d=new Date(iso+':00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+iso.slice(11,16)};
+function stClass(s){s=s||'';if(s.startsWith('Approved'))return'st-app';if(s.includes('deviation'))return'st-dev';if(s.includes('incomplete'))return'st-inc';if(s.startsWith('Submitted'))return'st-sub';return'st-open'}
+function srcText(c){if(!c)return'';if(c.source==='email')return'email '+c.message_id;if(c.page)return c.source.replace('specs/','spec ')+' p'+c.page+' L'+c.line;if(c.row)return c.source+' row '+c.row;return c.source}
+async function decide(key,decision){
+  const note=decision==='approve'?'Approved in dashboard':'Rejected in dashboard';
+  await fetch('/api/decide',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key,decision,note})});
+  tick();
+}
+async function tick(){
+  let s; try{ s=await (await fetch('/api/state')).json(); }catch(e){return}
+  if(s.empty) return;
+  $('proj').textContent=(s.project?.name||'').replace(' (SYNTHETIC)','')+' · synthetic data';
+  const dates=[...new Set(s.events.map(e=>e.at.slice(0,10)))];
+  const today=(s.clock||'').slice(0,10), di=dates.indexOf(today);
+  $('dayn').textContent=di>=0?`DAY ${di+1} OF ${dates.length}`:'NOT STARTED';
+  $('when').textContent=fmtDate(s.clock);
+  // timeline
+  const tl=$('timeline'); tl.innerHTML='<span class="lbl">Days</span>'+dates.map((d,i)=>{
+    const evs=s.events.filter(e=>e.at.startsWith(d)&&!['day_start','tick'].includes(e.type));
+    const cls=d<today?'past':d===today?'now':'';
+    const dots=evs.map(e=>`<i class="${e.status==='done'?(['process_restart','planned_stop'].includes(e.type)?'crash':'done'):''}"></i>`).join('');
+    const dd=new Date(d+'T00:00');
+    return `<div class="dchip ${cls}"><span class="d">Day ${i+1}</span><span class="dt">${dd.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</span><span class="dots">${dots}</span></div>`}).join('');
+  // header stats
+  const sent=s.outbox.length, pend=s.actions.filter(a=>a.status==='awaiting_approval');
+  $('s-sent').textContent=sent; $('s-dup').textContent=s.duplicates_sent; $('s-appr').textContent=pend.length+s.handoffs.filter(h=>h.status==='open').length;
+  const L=s.llm||{}; $('s-cost').textContent='$'+(L.usd||0).toFixed(L.usd>0&&L.usd<0.01?4:2); $('s-model').textContent=L.provider==='rules'?'rules mode':(L.model||'model');
+  const p=$('proc'); p.className='pill '+s.process; p.textContent=s.process.toUpperCase();
+  $('banner').style.display=s.process==='crashed'?'block':'none';
+  // job
+  if(s.job){ $('job').innerHTML=esc(s.job.text)+`<small>Assigned by ${esc(s.job.assigned_by)} · ${fmtDate(s.job.assigned_at)}</small>`;
+    $('planned-by').textContent='planned by '+s.job.planned_by;
+    $('auth').innerHTML=s.job.authority.auto.map(a=>`<div><span class="tag t-auto">ON ITS OWN</span><span>${esc(a)}</span></div>`).join('')+
+      s.job.authority.needs_approval.map(a=>`<div><span class="tag t-ask">ASKS FIRST</span><span>${esc(a)}</span></div>`).join(''); }
+  $('plan').innerHTML=s.plan.map(st=>`<li><span class="num">${st.step_no}</span><span>${esc(st.title)}</span><span class="s s-${st.status}">${st.status}</span></li>`).join('');
+  // risk
+  $('cites-ok').textContent=s.items.every(i=>i.citations_verified)?'every input cited + verified':'citation check failed';
+  $('risk').innerHTML=s.items.map(i=>{
+    const max=40, l=Math.min(i.p50_days,max)/max*100, w=Math.max((Math.min(i.p90_days,max)-Math.min(i.p50_days,max))/max*100,1.2);
+    const col=i.level==='high'?'#c8372d':i.level==='medium'?'#e8930c':'#1f8a4c';
+    const prom=i.promise_history&&i.promise_history.length?`promised ${i.promise_history.join(' → ')}`:(i.missing_docs?.length?`missing ${i.missing_docs.join(', ')}`:esc(i.vendor||''));
+    return `<tr><td><span class="sid">${i.submittal_id}</span> ${esc(i.title||'')}<div class="sub">${prom}</div></td>
+      <td><span class="st ${stClass(i.status)}">${esc(i.status)}</span></td>
+      <td><div class="rng"><div class="bar" style="left:${l}%;width:${w}%;background:${col}"></div><div class="p50" style="left:${l}%"></div></div></td>
+      <td><span class="rngtxt lv-${i.level||'low'}">${i.p50_days}–${i.p90_days} d</span></td>
+      <td><span class="conf ${i.confidence<0.7?'low':''}">${Math.round((i.confidence||0)*100)}%${i.confidence<0.7?' ⚑':''}</span></td></tr>`}).join('');
+  // feed
+  const rows=[...s.log].reverse(); const newMax=Math.max(lastSeq,...rows.map(r=>r.seq));
+  $('feed').innerHTML=[...s.log].map(r=>`<div class="row ${r.seq>lastSeq&&!firstLoad?'fresh':''} ${r.kind==='crash'?'crash':''}"><span class="t mono">${(r.at||'').slice(5,10)} ${(r.at||'').slice(11,16)}</span><span class="k k-${r.kind}">${r.kind.replace('_',' ')}</span><span>${esc(r.message)}</span></div>`).join('');
+  $('logcount').textContent=`${newMax} entries · also step_log.jsonl`;
+  lastSeq=newMax;
+  // outage
+  const o=$('outage'); o.style.display=s.mail_down_until?'block':'none'; o.textContent=s.mail_down_until?`mail.send is DOWN until ${s.mail_down_until.slice(11)} - sends are queued, not lost`:'';
+  // approvals
+  $('approvals').innerHTML=pend.length?pend.map(a=>`<div class="appr"><div class="ttl">${esc(a.key)}</div><div class="why">${esc(a.reason)}</div>
+     <div class="to">To <b>${esc(a.payload.to)}</b>${a.payload.cc?.length?' · cc '+esc(a.payload.cc.join(', ')):''}</div>
+     <div class="src">Sources: ${a.citations.map(srcText).map(esc).join(' · ')} · confidence ${Math.round(a.confidence*100)}%</div>
+     <div class="btns"><button class="ok" data-k="${esc(a.key)}" onclick="decide(this.dataset.k,'approve')">Approve & send</button><button class="no" data-k="${esc(a.key)}" onclick="decide(this.dataset.k,'reject')">Reject</button></div></div>`).join('')
+     :'<div class="empty">No approvals waiting.</div>';
+  $('handoffs').innerHTML=s.handoffs.map(h=>`<div class="hand"><b>Handed to a human · ${esc(h.submittal_id||'')}</b><br>${esc(h.reason)}<br><span style="color:var(--ink2)">${esc(h.detail)}</span><div class="src" style="font-size:11px;color:var(--ink3);margin-top:4px">${h.citations.map(srcText).map(esc).join(' · ')}</div></div>`).join('');
+  // outbox
+  const ic=k=>k.startsWith('remind')?['ic-rem','R']:k.startsWith('escalate')?['ic-esc','!']:k.startsWith('request')?['ic-doc','D']:['ic-rep','✓'];
+  $('outbox').innerHTML=s.outbox.length?[...s.outbox].reverse().map(m=>{const [c,t]=ic(m.idem_key);const fresh=!seenMail.has(m.id)&&!firstLoad;seenMail.add(m.id);
+    return `<div class="mail ${fresh?'fresh':''}"><span class="ic ${c}">${t}</span><div style="min-width:0"><div><b>${esc(m.to_addr)}</b>${m.cc.length?' <span class="sub2">+cc '+m.cc.length+'</span>':''}</div><div class="sub2">${esc(m.subject)}</div><div class="key mono">${esc(m.idem_key)} · ${m.sent_at.slice(5,10)} ${m.sent_at.slice(11)}</div></div></div>`}).join(''):'<div class="empty">Nothing sent yet.</div>';
+  s.outbox.forEach(m=>seenMail.add(m.id));
+  firstLoad=false;
+}
+tick(); setInterval(tick,600);
+</script>
+</body>
+</html>

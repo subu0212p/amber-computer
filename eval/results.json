@@ -1,0 +1,223 @@
+{
+  "provider": "rules",
+  "model": "rules-v1",
+  "scenario": {
+    "passed": 28,
+    "total": 28,
+    "failed": [],
+    "golden_sends": [
+      "remind:S-001:1",
+      "remind:S-003:1",
+      "remind:S-005:1",
+      "request_docs:S-004:seismic_certification",
+      "remind:S-001:2",
+      "remind:S-005:2",
+      "escalate:S-001",
+      "escalate:S-005",
+      "report:final"
+    ],
+    "tool_calls": 11,
+    "wall_seconds": 0.108,
+    "events": 29,
+    "ms_per_event": 3.7,
+    "model": {
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "usd": 0.0,
+      "failures": 0
+    }
+  },
+  "crash_sweep_amber": {
+    "runs": 22,
+    "runs_with_duplicate_sends": 0,
+    "duplicate_emails_total": 0,
+    "runs_with_missing_or_extra_actions": 0,
+    "examples": []
+  },
+  "crash_sweep_naive_baseline": {
+    "runs": 22,
+    "runs_with_duplicate_sends": 21,
+    "duplicate_emails_total": 25,
+    "runs_with_missing_or_extra_actions": 0,
+    "examples": [
+      {
+        "crash_at_tool_call": 1,
+        "phase": "before",
+        "duplicates": 1,
+        "diverged": false
+      },
+      {
+        "crash_at_tool_call": 1,
+        "phase": "after",
+        "duplicates": 2,
+        "diverged": false
+      },
+      {
+        "crash_at_tool_call": 2,
+        "phase": "before",
+        "duplicates": 1,
+        "diverged": false
+      },
+      {
+        "crash_at_tool_call": 2,
+        "phase": "after",
+        "duplicates": 2,
+        "diverged": false
+      },
+      {
+        "crash_at_tool_call": 3,
+        "phase": "before",
+        "duplicates": 1,
+        "diverged": false
+      }
+    ]
+  },
+  "unseen_emails": {
+    "correct": 13,
+    "total": 14,
+    "cases": [
+      {
+        "id": "c01",
+        "ok": true,
+        "handed_to_human": false,
+        "got": {
+          "submittal_id": "S-001",
+          "promised_date": "2027-02-03",
+          "confidence": 0.89
+        }
+      },
+      {
+        "id": "c02",
+        "ok": true,
+        "handed_to_human": true,
+        "got": {
+          "submittal_id": "S-003",
+          "promised_date": "2027-02-10",
+          "confidence": 0.69
+        }
+      },
+      {
+        "id": "c03",
+        "ok": true,
+        "handed_to_human": true,
+        "got": {
+          "submittal_id": "S-005",
+          "promised_date": null,
+          "confidence": 0.41
+        }
+      },
+      {
+        "id": "c04",
+        "ok": true,
+        "handed_to_human": false,
+        "got": {
+          "submittal_id": "S-001",
+          "promised_date": null,
+          "confidence": 0.89
+        }
+      },
+      {
+        "id": "c05",
+        "ok": false,
+        "handed_to_human": true,
+        "got": {
+          "submittal_id": null,
+          "promised_date": "2027-03-02",
+          "confidence": 0.0
+        }
+      },
+      {
+        "id": "c06",
+        "ok": true,
+        "handed_to_human": false,
+        "got": {
+          "submittal_id": "S-004",
+          "promised_date": null,
+          "confidence": 0.89
+        }
+      },
+      {
+        "id": "c07",
+        "ok": true,
+        "handed_to_human": false,
+        "got": {
+          "submittal_id": "S-003",
+          "promised_date": "2027-02-12",
+          "confidence": 0.89
+        }
+      },
+      {
+        "id": "c08",
+        "ok": true,
+        "handed_to_human": true,
+        "got": {
+          "submittal_id": "S-001",
+          "promised_date": null,
+          "confidence": 0.41
+        }
+      },
+      {
+        "id": "c09",
+        "ok": true,
+        "handed_to_human": false,
+        "got": {
+          "submittal_id": "S-002",
+          "promised_date": null,
+          "confidence": 0.89
+        }
+      },
+      {
+        "id": "c10",
+        "ok": true,
+        "handed_to_human": true,
+        "got": {
+          "submittal_id": "S-004",
+          "promised_date": null,
+          "confidence": 0.69
+        }
+      },
+      {
+        "id": "c11",
+        "ok": true,
+        "handed_to_human": true,
+        "got": {
+          "submittal_id": "S-001",
+          "promised_date": null,
+          "confidence": 0.41
+        }
+      },
+      {
+        "id": "c12",
+        "ok": true,
+        "handed_to_human": false,
+        "got": {
+          "submittal_id": "S-003",
+          "promised_date": "2027-02-15",
+          "confidence": 0.89
+        }
+      },
+      {
+        "id": "c13",
+        "ok": true,
+        "handed_to_human": true,
+        "got": {
+          "submittal_id": "S-001",
+          "promised_date": null,
+          "confidence": 0.53
+        }
+      },
+      {
+        "id": "c14",
+        "ok": true,
+        "handed_to_human": true,
+        "got": {
+          "submittal_id": "S-005",
+          "promised_date": "2027-01-27",
+          "confidence": 0.69
+        }
+      }
+    ]
+  }
+}

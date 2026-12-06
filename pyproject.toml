@@ -1,0 +1,23 @@
+[project]
+name = "amber-computer"
+version = "0.1.0"
+description = "Durable multi-day construction procurement agent (Kaya AI Grand Challenge, Track 01 / 1.3)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27", "mcp>=1.9", "fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+amber = "amber.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["amber*"]
+
+[tool.setuptools.package-data]
+amber = ["dashboard/*.html"]

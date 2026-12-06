@@ -1,0 +1,10 @@
+{
+  "project_id": "HELIOS-DC2",
+  "name": "Helios DC-2 data hall fit-out (SYNTHETIC)",
+  "location": "Phoenix, AZ (fictional project)",
+  "gc_pm": "pm@helios-gc.example",
+  "owner_rep": "owner.rep@helios-owner.example",
+  "agent_mailbox": "amber@helios-gc.example",
+  "delivery_buffer_days": 7,
+  "note": "Every company, person, address and document in this folder is invented for the hackathon. See docs/DATASET.md."
+}

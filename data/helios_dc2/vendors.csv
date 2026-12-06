@@ -1,0 +1,7 @@
+vendor_id,name,submittal_contact,pm_contact,past_promises,promise_slip_p50_days,promise_slip_p90_days
+V-01,Voltaris Switchgear (synthetic),submittals@voltaris.example,pm@voltaris.example,9,3,10
+V-02,Kestrel Power Systems (synthetic),docs@kestrel-power.example,pm@kestrel-power.example,12,0,3
+V-03,Northwind Thermal (synthetic),submittals@northwind-thermal.example,projects@northwind-thermal.example,7,4,12
+V-04,Granite Generation (synthetic),submittals@granite-gen.example,pm@granite-gen.example,5,2,7
+V-05,Aerocool Air Systems (synthetic),info@aerocool.example,sales.manager@aerocool.example,4,5,14
+V-06,Linewise Busway (synthetic),submittals@linewise.example,pm@linewise.example,6,1,4

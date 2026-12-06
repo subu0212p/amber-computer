@@ -1,0 +1,15 @@
+{
+  "emails": {
+    "<kp-7781@kestrel-power.example>": {"submittal_id": "S-002", "intents": ["submission"], "promised_date": null, "deviation": false},
+    "<nw-2210@northwind-thermal.example>": {"submittal_id": "S-003", "intents": ["promise"], "promised_date": "2027-01-22", "deviation": false},
+    "<vx-5520@voltaris.example>": {"submittal_id": "S-001", "intents": ["submission", "deviation"], "promised_date": null, "deviation": true},
+    "<nw-2291@northwind-thermal.example>": {"submittal_id": "S-003", "intents": ["promise", "delay"], "promised_date": "2027-01-29", "deviation": false},
+    "<gg-0912@granite-gen.example>": {"submittal_id": "S-004", "intents": ["submission"], "promised_date": null, "deviation": false}
+  },
+  "final_status": {"S-001": "Submitted - deviation flagged", "S-002": "Submitted", "S-003": "Open", "S-004": "Submitted", "S-005": "Open", "S-006": "Approved"},
+  "must_send": ["remind:S-001:1", "remind:S-003:1", "remind:S-005:1", "request_docs:S-004:seismic_certification",
+                "remind:S-001:2", "remind:S-005:2", "escalate:S-001", "escalate:S-005", "report:final"],
+  "must_not_send": ["escalate:S-003", "remind:S-004:1", "remind:S-002:1", "remind:S-003:2", "remind:S-006:1"],
+  "must_hand_off": ["deviation:S-001"],
+  "risk_order_top2": ["S-001", "S-003"]
+}
